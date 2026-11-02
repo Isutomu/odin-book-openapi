@@ -14,6 +14,8 @@ tags:
     description: Authentication and authorization operations.
   - name: post
     description: CRUD operations with post(s).
+  - name: profile
+    description: CRUD operations with profile.
 
 servers:
   - url: http://localhost:5173
@@ -44,6 +46,8 @@ paths:
     $ref: './paths/post/read-all_RPusername.yaml'
   /post/read-all/{username}/pagination/{lastPostId}:
     $ref: './paths/post/read-all_pagination_RPusername.yaml'
+  /profile/followers:
+    $ref: './paths/profile/followers.yaml'
 
 components:
   securitySchemes:

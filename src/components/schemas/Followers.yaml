@@ -1,0 +1,14 @@
+type: object
+required:
+  - followersAmmount
+  - followers
+properties:
+  followersAmmount:
+    type: integer
+    minimum: 0
+  followers:
+    type: array
+    items:
+      $ref: './Username.yaml'
+    maxItems: 10
+    uniqueItems: true

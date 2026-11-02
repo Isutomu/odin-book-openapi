@@ -1,0 +1,24 @@
+get:
+  summary: Get an user's followers
+  operationId: getFollowers
+  tags:
+    - profile
+  security:
+    - cookieAuth: []
+  responses:
+    '200':
+      description: Got user's followers
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - message
+              - data
+            properties:
+              message:
+                type: string
+              data:
+                $ref: '../../components/schemas/Followers.yaml'
+    '500':
+      $ref: '../../components/responses/500InternalServerError.yaml'
