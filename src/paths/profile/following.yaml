@@ -1,0 +1,24 @@
+get:
+  summary: Get users that logged user is following
+  operationId: getFollowing
+  tags:
+    - profile
+  security:
+    - cookieAuth: []
+  responses:
+    '200':
+      description: Got users that logged user is following
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - message
+              - data
+            properties:
+              message:
+                type: string
+              data:
+                $ref: '../../components/schemas/Following.yaml'
+    '500':
+      $ref: '../../components/responses/500InternalServerError.yaml'

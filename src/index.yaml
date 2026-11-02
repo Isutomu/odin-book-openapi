@@ -48,6 +48,8 @@ paths:
     $ref: './paths/post/read-all_pagination_RPusername.yaml'
   /profile/followers:
     $ref: './paths/profile/followers.yaml'
+  /profile/following:
+    $ref: './paths/profile/following.yaml'
 
 components:
   securitySchemes:
