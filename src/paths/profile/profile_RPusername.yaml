@@ -1,0 +1,24 @@
+get:
+  summary: Get an user's profile
+  operationId: getProfile
+  tags:
+    - profile
+  responses:
+    '200':
+      description: Got user's profile
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - message
+              - data
+            properties:
+              message:
+                type: string
+              data:
+                $ref: '../../components/schemas/Profile.yaml'
+    '404':
+      $ref: '../../components/responses/404NotFound.yaml'
+    '500':
+      $ref: '../../components/responses/500InternalServerError.yaml'

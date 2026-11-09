@@ -1,0 +1,13 @@
+type: object
+required:
+  - description
+  - picture
+properties:
+  description:
+    oneOf:
+      - type: string
+      - type: 'null'
+  picture:
+    oneOf:
+      - type: string
+      - type: 'null'
