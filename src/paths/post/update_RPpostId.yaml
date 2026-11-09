@@ -3,6 +3,8 @@ patch:
   operationId: updatePost
   tags:
     - post
+  security:
+    - cookieAuth: []
   parameters:
     - in: path
       name: postId

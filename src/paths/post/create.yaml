@@ -3,6 +3,8 @@ post:
   operationId: createPost
   tags:
     - post
+  security:
+    - cookieAuth: []
   requestBody:
     required: true
     content:

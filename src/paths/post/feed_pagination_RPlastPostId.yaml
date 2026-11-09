@@ -3,6 +3,8 @@ get:
   operationId: getFeedPagination
   tags:
     - post
+  security:
+    - cookieAuth: []
   parameters:
     - in: path
       name: lastPostId

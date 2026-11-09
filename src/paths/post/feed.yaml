@@ -3,6 +3,8 @@ get:
   operationId: getFeed
   tags:
     - post
+  security:
+    - cookieAuth: []
   responses:
     '200':
       description: Got feed

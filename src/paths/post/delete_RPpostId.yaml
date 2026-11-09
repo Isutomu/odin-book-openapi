@@ -3,6 +3,8 @@ delete:
   operationId: deletePost
   tags:
     - post
+  security:
+    - cookieAuth: []
   parameters:
     - in: path
       name: postId
