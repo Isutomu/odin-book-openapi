@@ -1,4 +1,4 @@
-openapi:  '3.1.0'
+openapi: '3.1.0'
 info:
   version: 1.0.0
   title: odinbook API
@@ -50,6 +50,8 @@ paths:
     $ref: './paths/profile/followers.yaml'
   /profile/following:
     $ref: './paths/profile/following.yaml'
+  /profile/patchDescription:
+    $ref: './paths/profile/patchDescription.yaml'
 
 components:
   securitySchemes:

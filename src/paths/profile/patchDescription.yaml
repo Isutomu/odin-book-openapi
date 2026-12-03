@@ -1,0 +1,23 @@
+patch:
+  summary: Update a profile's description
+  operationId: patchDescription
+  tags:
+    - profile
+  security:
+    - cookieAuth: []
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          type: object
+          required:
+            - 'description'
+          properties:
+            content:
+              $ref: '../../components/schemas/Description.yaml'
+  responses:
+    '204':
+      description: Updated description
+    '500':
+      $ref: '../../components/responses/500InternalServerError.yaml'
