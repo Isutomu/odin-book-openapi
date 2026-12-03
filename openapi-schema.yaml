@@ -13,6 +13,8 @@ tags:
     description: Authentication and authorization operations.
   - name: post
     description: CRUD operations with post(s).
+  - name: profile
+    description: CRUD operations with profile.
 servers:
   - url: 'http://localhost:5173'
     description: Localhost Development Server
@@ -199,6 +201,8 @@ paths:
       operationId: createPost
       tags:
         - post
+      security:
+        - cookieAuth: []
       requestBody:
         required: true
         content:
@@ -250,6 +254,8 @@ paths:
       operationId: deletePost
       tags:
         - post
+      security:
+        - cookieAuth: []
       parameters:
         - in: path
           name: postId
@@ -288,6 +294,8 @@ paths:
       operationId: updatePost
       tags:
         - post
+      security:
+        - cookieAuth: []
       parameters:
         - in: path
           name: postId
@@ -337,6 +345,8 @@ paths:
       operationId: getFeed
       tags:
         - post
+      security:
+        - cookieAuth: []
       responses:
         '200':
           description: Got feed
@@ -400,6 +410,8 @@ paths:
       operationId: getFeedPagination
       tags:
         - post
+      security:
+        - cookieAuth: []
       parameters:
         - in: path
           name: lastPostId
@@ -709,6 +721,162 @@ paths:
                 properties:
                   message:
                     type: string
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - message
+                properties:
+                  message:
+                    type: string
+  /profile/followers:
+    get:
+      summary: Get an user's followers
+      operationId: getFollowers
+      tags:
+        - profile
+      security:
+        - cookieAuth: []
+      responses:
+        '200':
+          description: Got user's followers
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - message
+                  - data
+                properties:
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    required:
+                      - followersAmmount
+                      - followers
+                    properties:
+                      followersAmmount:
+                        type: integer
+                        minimum: 0
+                      followers:
+                        type: array
+                        items:
+                          type: string
+                        maxItems: 10
+                        uniqueItems: true
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - message
+                properties:
+                  message:
+                    type: string
+  /profile/following:
+    get:
+      summary: Get users that logged user is following
+      operationId: getFollowing
+      tags:
+        - profile
+      security:
+        - cookieAuth: []
+      responses:
+        '200':
+          description: Got users that logged user is following
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - message
+                  - data
+                properties:
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    required:
+                      - followingAmmount
+                      - following
+                    properties:
+                      followingAmmount:
+                        type: integer
+                        minimum: 0
+                      following:
+                        type: array
+                        items:
+                          type: string
+                        maxItems: 10
+                        uniqueItems: true
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - message
+                properties:
+                  message:
+                    type: string
+  /profile/patchDescription:
+    patch:
+      summary: Update a profile's description
+      operationId: patchDescription
+      tags:
+        - profile
+      security:
+        - cookieAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - description
+              properties:
+                content:
+                  type: string
+      responses:
+        '204':
+          description: Updated description
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - message
+                properties:
+                  message:
+                    type: string
+  /profile/patchAvatar:
+    patch:
+      summary: Update a profile's avatar
+      operationId: patchAvatar
+      tags:
+        - profile
+      security:
+        - cookieAuth: []
+      requestBody:
+        required: true
+        content:
+          image/jpeg:
+            schema:
+              type: string
+              format: binary
+      responses:
+        '204':
+          description: Updated avatar
         '500':
           description: Internal Server Error
           content:
