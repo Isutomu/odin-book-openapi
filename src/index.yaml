@@ -52,6 +52,8 @@ paths:
     $ref: './paths/profile/following.yaml'
   /profile/patchDescription:
     $ref: './paths/profile/patchDescription.yaml'
+  /profile/patchAvatar:
+    $ref: './paths/profile/patchAvatar.yaml'
 
 components:
   securitySchemes:

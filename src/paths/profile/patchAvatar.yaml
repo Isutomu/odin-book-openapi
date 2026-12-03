@@ -1,0 +1,19 @@
+patch:
+  summary: Update a profile's avatar
+  operationId: patchAvatar
+  tags:
+    - profile
+  security:
+    - cookieAuth: []
+  requestBody:
+    required: true
+    content:
+      image/jpeg:
+        schema:
+          type: string
+          format: binary
+  responses:
+    '204':
+      description: Updated avatar
+    '500':
+      $ref: '../../components/responses/500InternalServerError.yaml'
